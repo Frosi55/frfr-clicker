@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>FrFr Clicker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="full">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" data-icon="cursor"></div>
+      <span>FrFr Clicker</span>
+    </div>
+    <div class="pills">
+      <span id="statePill" class="pill"><span class="dot"></span><span></span></span>
+      <button id="toMini" class="btn small" data-tt="mini.open"><i data-icon="mini"></i><span data-t="mini.label"></span></button>
+      <button id="lang" class="btn small lang"></button>
+      <div class="seg theme" id="theme">
+        <button data-theme="light" data-tt="theme.light" data-icon="sun"></button>
+        <button data-theme="auto" data-tt="theme.auto" data-icon="auto"></button>
+        <button data-theme="dark" data-tt="theme.dark" data-icon="moon"></button>
+      </div>
+    </div>
+  </header>
+  <div class="body">
+    <aside class="side">
+      <nav class="nav" id="nav">
+        <button data-view="clicker" class="on"><i data-icon="cursor"></i><span data-t="nav.clicker"></span></button>
+        <button data-view="settings"><i data-icon="gear"></i><span data-t="nav.settings"></span></button>
+        <button data-view="accounts"><i data-icon="user"></i><span data-t="nav.accounts"></span></button>
+      </nav>
+      <div class="rules">
+        <i data-icon="alert"></i>
+        <p data-t="rules"></p>
+      </div>
+    </aside>
+    <main class="main">
+      <section id="viewClicker" class="view">
+        <div class="hero">
+          <div class="status">
+            <div class="big-dot" id="bigDot"></div>
+            <div>
+              <div id="stateText" class="state-text"></div>
+              <div id="stateSub" class="muted small"></div>
+            </div>
+          </div>
+          <div class="hero-side">
+            <p id="stopHint" class="muted small"></p>
+            <button id="go" class="btn primary big"><i></i><span></span></button>
+          </div>
+        </div>
+        <div id="notice" class="warn-box hidden"></div>
+        <div class="scroll">
+          <div class="cards" id="cards">
+            <div class="card">
+              <div class="card-head">
+                <i data-icon="bolt"></i><h3 data-t="speed.title"></h3>
+                <div class="seg" data-key="mode"><button data-v="rate" data-t="speed.rate"></button><button data-v="interval" data-t="speed.interval"></button></div>
+              </div>
+              <p class="desc" data-t="speed.desc"></p>
+              <div class="controls" data-show="mode:rate">
+                <input type="number" class="num" data-key="rate" min="0.001" step="any">
+                <span class="muted" data-t="speed.per"></span>
+                <select data-key="rate_unit"><option value="s" data-t="units.second"></option><option value="min" data-t="units.minute"></option></select>
+                <span class="hint" id="rateHint"></span>
+              </div>
+              <div class="controls" data-show="mode:interval">
+                <span class="muted" data-t="speed.every"></span>
+                <input type="number" class="num" data-key="interval" min="0.001" step="any">
+                <select data-key="interval_unit"><option value="ms" data-t="units.ms"></option><option value="s" data-t="units.s"></option><option value="min" data-t="units.min"></option></select>
+                <span class="hint" id="intervalHint"></span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <i data-icon="keyboard"></i><h3 data-t="hotkey.title"></h3>
+                <div class="seg" data-key="hotkey_mode"><button data-v="toggle" data-t="hotkey.toggle"></button><button data-v="hold" data-t="hotkey.hold"></button></div>
+              </div>
+              <p class="desc" id="hotkeyDesc"></p>
+              <div class="controls">
+                <div class="keybox ltr-name" id="hotkeyBox"></div>
+                <button class="btn" id="hotkeyBtn"></button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <i data-icon="mouse"></i><h3 data-t="type.title"></h3>
+                <div class="seg" data-key="kind"><button data-v="mouse" data-t="type.mouse"></button><button data-v="keyboard" data-t="type.keyboard"></button></div>
+              </div>
+              <p class="desc" id="typeDesc"></p>
+              <div class="controls" data-show="kind:mouse">
+                <div class="seg" data-key="button"><button data-v="left" data-t="type.left"></button><button data-v="middle" data-t="type.middle"></button><button data-v="right" data-t="type.right"></button></div>
+                <span class="pair"><span class="label" data-t="type.double"></span>
+                <span class="seg onoff" data-key="double"><button data-v="false" data-t="off"></button><button data-v="true" data-t="on"></button></span></span>
+              </div>
+              <div class="controls" data-show="kind:keyboard">
+                <div class="keybox ltr-name" id="keyBox"></div>
+                <button class="btn" id="keyBtn"></button>
+              </div>
+            </div>
+            <div class="card" id="whereCard">
+              <div class="card-head">
+                <i data-icon="target"></i><h3 data-t="where.title"></h3>
+                <div class="seg" data-key="where"><button data-v="cursor" data-t="where.cursor"></button><button data-v="point" data-t="where.point"></button></div>
+              </div>
+              <p class="desc" id="whereDesc"></p>
+              <div class="controls" data-show="where:point">
+                <span class="label">X</span><input type="number" class="num small-num" data-key="x" step="1">
+                <span class="label">Y</span><input type="number" class="num small-num" data-key="y" step="1">
+                <button class="btn" id="pickBtn"></button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <i data-icon="timer"></i><h3 data-t="limit.title"></h3>
+                <div class="seg" data-key="limit"><button data-v="off" data-t="off"></button><button data-v="clicks" data-t="limit.clicks"></button><button data-v="time" data-t="limit.time"></button></div>
+              </div>
+              <p class="desc" id="limitDesc"></p>
+              <div class="controls" data-show="limit:clicks">
+                <span class="muted" data-t="limit.after"></span>
+                <input type="number" class="num" data-key="limit_clicks" min="1" step="1">
+                <span class="muted" data-t="limit.clicksUnit"></span>
+              </div>
+              <div class="controls" data-show="limit:time">
+                <span class="muted" data-t="limit.after"></span>
+                <input type="number" class="num" data-key="limit_time" min="0.1" step="any">
+                <select data-key="limit_time_unit"><option value="s" data-t="units.seconds"></option><option value="min" data-t="units.minutes"></option></select>
+              </div>
+            </div>
+            <div class="card safety">
+              <div class="card-head"><i data-icon="shield"></i><h3 data-t="safety.title"></h3></div>
+              <ul class="stops" id="stops"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="viewSettings" class="view hidden">
+        <div class="head"><div><h1 data-t="nav.settings"></h1></div></div>
+        <div class="scroll">
+          <div class="group-box">
+            <p class="group-title" data-t="set.look"></p>
+            <div class="set-row">
+              <div><b data-t="set.theme"></b><p class="muted small" data-t="set.themeDesc"></p></div>
+              <div class="seg" id="themeRow"><button data-theme="light" data-t="theme.light"></button><button data-theme="auto" data-t="theme.auto"></button><button data-theme="dark" data-t="theme.dark"></button></div>
+            </div>
+            <div class="set-row">
+              <div><b data-t="set.lang"></b><p class="muted small" data-t="set.langDesc"></p></div>
+              <div class="seg" id="langRow"><button data-lang="en">English</button><button data-lang="ar">العربية</button></div>
+            </div>
+          </div>
+          <div class="group-box">
+            <p class="group-title" data-t="set.indicator"></p>
+            <div class="set-row">
+              <div><b data-t="set.overlay"></b><p class="muted small" data-t="set.overlayDesc"></p></div>
+              <div class="seg onoff" data-key="overlay"><button data-v="false" data-t="off"></button><button data-v="true" data-t="on"></button></div>
+            </div>
+            <div class="set-row">
+              <div><b data-t="set.corner"></b><p class="muted small" data-t="set.cornerDesc"></p></div>
+              <div class="seg" data-key="corner"><button data-v="tl" data-t="corners.tl"></button><button data-v="tr" data-t="corners.tr"></button><button data-v="bl" data-t="corners.bl"></button><button data-v="br" data-t="corners.br"></button></div>
+            </div>
+          </div>
+          <div class="group-box">
+            <p class="group-title" data-t="safety.title"></p>
+            <ul class="stops" id="stops2"></ul>
+            <p class="muted small pad" data-t="set.adminNote"></p>
+          </div>
+          <p class="muted small version" id="version"></p>
+        </div>
+      </section>
+      <section id="viewAccounts" class="view hidden">
+        <div class="head"><div><h1 data-t="acc.title"></h1><p class="muted" data-t="acc.sub"></p></div></div>
+        <div class="scroll"><div class="accounts" id="accounts"></div></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="mini hidden" id="mini">
+  <div class="mini-state"><span class="big-dot" id="miniDot"></span><div><b id="miniText"></b><div class="muted small" id="miniSub"></div></div></div>
+  <div class="mini-box">
+    <i data-icon="bolt"></i>
+    <input type="number" class="num" id="miniSpeed" step="any">
+    <span class="muted small" id="miniSpeedUnit"></span>
+  </div>
+  <div class="mini-box" id="miniAction"></div>
+  <div class="mini-box"><i data-icon="keyboard"></i><b class="ltr-name" id="miniHotkey"></b><span class="muted small" id="miniMode"></span></div>
+  <button id="miniGo" class="btn primary"><i></i><span></span></button>
+  <button id="miniPin" class="icon-btn" data-tt="mini.pin" data-icon="pin"></button>
+  <button id="toFull" class="icon-btn" data-tt="mini.close" data-icon="expand"></button>
+</div>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
